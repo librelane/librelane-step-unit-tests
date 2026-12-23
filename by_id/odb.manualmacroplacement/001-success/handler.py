@@ -1,16 +1,12 @@
-import subprocess
-import json
-from librelane.common import GenericDictEncoder
+from librelane.steps import OdbpyStep
 
 
 def handle(step):
-    subprocess.check_call(
-        [
-            "openroad",
-            "-exit",
-            "-python",
-            "verify-odb.py",
-            step.state_out["odb"],
-            json.dumps(step.config["MACROS"]["spm"], cls=GenericDictEncoder),
-        ]
-    )
+    class Verify(OdbpyStep):
+        id = "Odb.Verify"
+        outputs = []
+        def get_script_path(self):
+            return "verify-odb.py"
+
+    verify = Verify(step.config, step.state_out)
+    verify.start(step_dir="verify")

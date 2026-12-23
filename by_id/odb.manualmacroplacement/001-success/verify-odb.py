@@ -2,11 +2,12 @@ import odb
 import json
 import sys
 
-args = sys.argv[1:]
-db = odb.dbDatabase.create()
-odb.read_db(db, args[0])
 
-spm_macro = json.loads(args[1])
+db = odb.dbDatabase.create()
+odb.read_db(db, sys.argv[-1])
+
+with open("config.json", "r", encoding="utf8") as f:
+    spm_macro = json.load(f)["MACROS"]["spm"]
 
 block = db.getChip().getBlock()
 dbu = block.getDefUnits()
